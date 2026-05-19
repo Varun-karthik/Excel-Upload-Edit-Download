@@ -1,0 +1,43 @@
+<mvc:View
+    controllerName="project3.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:u="sap.ui.unified"
+    xmlns:l="sap.ui.layout.form"
+    xmlns="sap.m">
+<Page >
+    <VBox class="sapUiSmallMargin">
+        <u:FileUploader
+            id="fileUploader"
+            name="myFileUpload"
+            uploadUrl="upload/"
+            tooltip="Upload your file to the local server"
+            uploadComplete="handleUploadComplete"
+            change="onFileUpload"
+            typeMissmatch="handleTypeMissmatch"
+            style="Emphasized"
+            fileType="xlsx"
+            placeholder="Choose a file for Upload...">
+        </u:FileUploader>
+
+        <!-- <Button text="Upload File" press="handleUploadPress"/> -->
+    <Select id="sheetSelect" change="onSheetSelect" visible="false" />
+
+    <!-- Table Container -->
+    
+        <l:SimpleForm
+            id="excelForm"
+            visible="false"
+            title="Excel Data">
+            <Table id="excelTable"  growing="true" growingScrollToLoad="true" ></Table>  
+
+            
+        </l:SimpleForm>
+    </VBox>
+    <footer>
+    <Toolbar >
+    <ToolbarSpacer />
+    <Button text="Download" id="download" press="DownloadPress" visible="false"></Button>
+    </Toolbar>
+    </footer>
+    </Page>
+</mvc:View>
